@@ -17,6 +17,13 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('/members', [MemberController::class, 'store'])->name('members.store');
     Route::put('/members/{member}', [MemberController::class, 'update'])->name('members.update');
     Route::delete('/members/{member}', [MemberController::class, 'destroy'])->name('members.destroy');
+
+    Route::get('/members/trash', [MemberController::class, 'trash'])->name('members.trash');
+    Route::post('/members/{id}/restore', [MemberController::class, 'restore'])->name('members.restore');
+    Route::delete('/members/{id}/force-delete', [MemberController::class, 'forceDelete'])->name('members.force-delete');
+    
+    // Export
+    Route::get('/members/export', [MemberController::class, 'export'])->name('members.export');
 });
 
 // Plan routes - CRUD operations

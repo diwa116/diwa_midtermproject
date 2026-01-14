@@ -51,6 +51,12 @@
                     </svg>
                     <span class="ml-4 font-bold">Membership Plans</span>
                 </a>
+                <a href="{{ route('members.trash') }}" class="flex items-center p-4 rounded-xl transition-all duration-300 {{ request()->routeIs('members.trash')?'bg-gradient-to-r from-pink-500 to-purple-500 text-white shadow-lg scale-105': 'text-purple-100 hover:bg-purple-700/50 hover:scale-105' }}">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6M9 7h6m2 0H7m3-3h4a1 1 0 011 1v1H9V5a1 1 0 011-1z"/>
+                    </svg>
+                <span class="ml-4 font-bold">Trash</span></a>
+
             </nav>
 
             <!-- User Profile Section with Custom Dropdown -->

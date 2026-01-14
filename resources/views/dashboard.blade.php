@@ -1,4 +1,4 @@
-<x-layouts.app :title="__('Dashboard')">
+<x-layouts.app :title="__('VillyFit - Dashboard')">
     <div class="p-4 md:p-8 bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50 min-h-screen">
         <!-- Header -->
         <div class="mb-6 md:mb-8">
@@ -55,7 +55,7 @@
                 <div class="flex items-center justify-between">
                     <div>
                         <p class="text-sm text-gray-600 font-semibold uppercase tracking-wide">Total Revenue</p>
-                        <p class="text-4xl font-bold bg-gradient-to-r from-blue-500 to-cyan-500 bg-clip-text text-transparent mt-2">${{ number_format($totalRevenue, 2) }}</p>
+                        <p class="text-4xl font-bold bg-gradient-to-r from-blue-500 to-cyan-500 bg-clip-text text-transparent mt-2">₱{{ number_format($totalRevenue, 2) }}</p>
                     </div>
                     <div class="bg-gradient-to-br from-blue-500 to-cyan-500 p-4 rounded-2xl shadow-lg">
                         <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -69,9 +69,10 @@
         <!-- Add New Member Form -->
         <div class="bg-white rounded-3xl shadow-xl p-6 md:p-8 mb-6 md:mb-8 border-t-4 border-gradient-to-r from-purple-500 via-pink-500 to-blue-500">
             <h2 class="text-2xl font-bold bg-gradient-to-r from-purple-600 to-pink-500 bg-clip-text text-transparent mb-6">Add New Member</h2>
-            <form action="{{ route('members.store') }}" method="POST">
+            <form action="{{ route('members.store') }}" method="POST" enctype="multipart/form-data">
                 @csrf
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Name -->
                     <div>
                         <label class="block text-sm font-bold text-gray-700 mb-2">Name *</label>
                         <input type="text" name="name" value="{{ old('name') }}" placeholder="John Doe" required class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all @error('name') border-red-500 @enderror">
@@ -80,6 +81,7 @@
                         @enderror
                     </div>
 
+                    <!-- Email -->
                     <div>
                         <label class="block text-sm font-bold text-gray-700 mb-2">Email *</label>
                         <input type="email" name="email" value="{{ old('email') }}" placeholder="john@example.com" required class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all @error('email') border-red-500 @enderror">
@@ -88,14 +90,16 @@
                         @enderror
                     </div>
 
+                    <!-- Phone -->
                     <div>
                         <label class="block text-sm font-bold text-gray-700 mb-2">Phone *</label>
-                        <input type="text" name="phone" value="{{ old('phone') }}" placeholder="+1234567890" required class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all @error('phone') border-red-500 @enderror">
+                        <input type="text" name="phone" value="{{ old('phone') }}" placeholder="+639123456789" required class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all @error('phone') border-red-500 @enderror">
                         @error('phone')
                             <p class="text-red-500 text-xs mt-1 font-medium">{{ $message }}</p>
                         @enderror
                     </div>
 
+                    <!-- Join Date -->
                     <div>
                         <label class="block text-sm font-bold text-gray-700 mb-2">Join Date *</label>
                         <input type="date" name="join_date" value="{{ old('join_date', date('Y-m-d')) }}" required class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all @error('join_date') border-red-500 @enderror">
@@ -104,6 +108,7 @@
                         @enderror
                     </div>
 
+                    <!-- Status -->
                     <div>
                         <label class="block text-sm font-bold text-gray-700 mb-2">Status *</label>
                         <select name="status" required class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all @error('status') border-red-500 @enderror">
@@ -115,17 +120,27 @@
                         @enderror
                     </div>
 
+                    <!-- Membership Plan -->
                     <div>
                         <label class="block text-sm font-bold text-gray-700 mb-2">Membership Plan</label>
                         <select name="plan_id" class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all @error('plan_id') border-red-500 @enderror">
                             <option value="">No Plan</option>
                             @foreach($plans as $plan)
                                 <option value="{{ $plan->id }}" {{ old('plan_id') == $plan->id ? 'selected' : '' }}>
-                                    {{ $plan->name }} - ${{ number_format($plan->price, 2) }}
+                                    {{ $plan->name }} - ₱{{ number_format($plan->price, 2) }}
                                 </option>
                             @endforeach
                         </select>
                         @error('plan_id')
+                            <p class="text-red-500 text-xs mt-1 font-medium">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <!-- Photo Upload -->
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-2">Photo</label>
+                        <input type="file" name="photo" accept="image/*" class="w-full border-2 border-gray-200 rounded-xl px-4 py-2 focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                        @error('photo')
                             <p class="text-red-500 text-xs mt-1 font-medium">{{ $message }}</p>
                         @enderror
                     </div>
@@ -139,6 +154,66 @@
             </form>
         </div>
 
+        <!-- Members Table Section -->
+        <div class="bg-white rounded-3xl shadow-xl overflow-hidden">
+                <!-- Search, Filter, Export Form -->
+            <form method="GET" action="{{ route('dashboard') }}" class="grid grid-cols-1 md:grid-cols-5 gap-4 mb-4">
+                <!-- Search -->
+                <div class="md:col-span-2">
+                    <label class="text-sm font-bold text-white">Search</label>
+                    <input type="text"
+                        name="search"
+                        value="{{ request('search') }}"
+                        placeholder="Search name or email"
+                        class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl
+                                focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                </div>
+
+                <!-- Status Filter -->
+                <div>
+                    <label class="text-sm font-bold text-white">Status</label>
+                    <select name="status"
+                            class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl
+                                focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                        <option value="">All</option>
+                        <option value="active" {{ request('status') == 'active' ? 'selected' : '' }}>Active</option>
+                        <option value="inactive" {{ request('status') == 'inactive' ? 'selected' : '' }}>Inactive</option>
+                    </select>
+                </div>
+
+                <!-- Apply / Clear -->
+                <div class="flex gap-2 md:col-span-2 items-end">
+                    <button type="submit"
+                            class="flex-1 bg-gradient-to-r from-purple-600 to-pink-500
+                                text-white font-bold px-6 py-3 rounded-xl
+                                hover:from-purple-700 hover:to-pink-600 transition-all">
+                        Apply
+                    </button>
+
+                    <a href="{{ route('dashboard') }}"
+                    class="px-6 py-3 border-2 border-gray-300 rounded-xl
+                            font-bold text-gray-700 hover:bg-gray-100 transition-all">
+                        Clear
+                    </a>
+                </div>
+
+                <!-- Export -->
+                <div class="md:col-span-1 flex items-end">
+                    <a href="{{ route('members.export', request()->query()) }}"
+                    class="w-full flex items-center justify-center gap-2
+                            bg-gradient-to-r from-green-500 to-emerald-500
+                            text-white font-bold px-6 py-3 rounded-xl
+                            hover:from-green-600 hover:to-emerald-600 transition-all shadow-lg">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        </svg>
+                        Export
+                    </a>
+                </div>
+            </form>
+        </div>
+
         <!-- Members Table -->
         <div class="bg-white rounded-3xl shadow-xl overflow-hidden">
             <div class="px-6 py-6 bg-gradient-to-r from-purple-600 via-pink-500 to-blue-500">
@@ -148,6 +223,7 @@
                 <table class="w-full">
                     <thead class="bg-gradient-to-r from-purple-50 to-pink-50">
                         <tr>
+                            <th class="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Photo</th>
                             <th class="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Name</th>
                             <th class="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Email</th>
                             <th class="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Phone</th>
@@ -160,26 +236,20 @@
                     <tbody class="bg-white divide-y divide-gray-100">
                         @forelse($members as $member)
                         <tr class="hover:bg-gradient-to-r hover:from-purple-50 hover:to-pink-50 transition-all duration-200">
-                            <td class="px-6 py-4 whitespace-nowrap">
-                                <div class="flex items-center">
-                                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center text-white font-bold text-lg shadow-lg flex-shrink-0">
-                                        {{ substr($member->name, 0, 1) }}
-                                    </div>
-                                    <div class="ml-4">
-                                        <div class="font-bold text-gray-900">{{ $member->name }}</div>
-                                    </div>
-                                </div>
+                            <td class="px-6 py-4">
+                                @if($member->photo)
+                                    <img src="{{ asset('storage/' . $member->photo) }}" class="w-12 h-12 rounded-full object-cover">
+                                @else
+                                    <div class="w-12 h-12 bg-gray-200 rounded-full flex items-center justify-center text-gray-400">N/A</div>
+                                @endif
                             </td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-600 font-medium">
-                                {{ $member->email }}
-                            </td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-600 font-medium">
-                                {{ $member->phone }}
-                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap font-bold text-gray-900">{{ $member->name }}</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-600 font-medium">{{ $member->email }}</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-600 font-medium">{{ $member->phone }}</td>
                             <td class="px-6 py-4 whitespace-nowrap text-sm">
                                 @if($member->plan)
                                     <span class="px-3 py-1 bg-gradient-to-r from-blue-500 to-cyan-500 text-white rounded-full text-xs font-bold shadow">
-                                        {{ $member->plan->name }}
+                                        {{ $member->plan->name }} - ₱{{ number_format($member->plan->price,2) }}
                                     </span>
                                 @else
                                     <span class="text-gray-400 font-medium">N/A</span>
@@ -192,21 +262,32 @@
                                     <span class="px-3 py-1 bg-gradient-to-r from-red-500 to-rose-500 text-white rounded-full text-xs font-bold shadow">Inactive</span>
                                 @endif
                             </td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-600 font-medium">
-                                {{ $member->join_date->format('M d, Y') }}
-                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-600 font-medium">{{ $member->join_date->format('M d, Y') }}</td>
                             <td class="px-6 py-4 whitespace-nowrap text-sm">
-                                <button onclick="openEditModal({{ $member->id }}, '{{ $member->name }}', '{{ $member->email }}', '{{ $member->phone }}', '{{ $member->join_date->format('Y-m-d') }}', '{{ $member->status }}', {{ $member->plan_id ?? 'null' }})" class="text-purple-600 hover:text-purple-800 font-bold mr-4 transition-colors">
+                                <button onclick="openEditModal(
+                                    {{ $member->id }},
+                                    '{{ addslashes($member->name) }}',
+                                    '{{ $member->email }}',
+                                    '{{ $member->phone }}',
+                                    '{{ $member->join_date->format('Y-m-d') }}',
+                                    '{{ $member->status }}',
+                                    '{{ $member->plan_id }}',
+                                    '{{ $member->photo ? asset('storage/'.$member->photo) : '' }}'
+                                )"
+                                class="text-purple-600 hover:text-purple-800 font-bold mr-4 transition-colors">
                                     Edit
                                 </button>
-                                <button onclick="confirmDelete({{ $member->id }}, '{{ $member->name }}')" class="text-red-600 hover:text-red-800 font-bold transition-colors">
-                                    Delete
-                                </button>
+
+                                <form action="{{ route('members.destroy', $member) }}" method="POST" class="inline" onsubmit="return confirm('Move this member to trash?')">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="text-red-500 hover:text-red-700 font-bold transition-colors">Trash</button>
+                                </form>
                             </td>
                         </tr>
                         @empty
                         <tr>
-                            <td colspan="7" class="px-6 py-12 text-center text-gray-500 font-medium">
+                            <td colspan="8" class="px-6 py-12 text-center text-gray-500 font-medium">
                                 No members yet. Start by adding your first member!
                             </td>
                         </tr>
@@ -215,145 +296,97 @@
                 </table>
             </div>
         </div>
-    </div>
 
-    <!-- Edit Modal -->
-    <div id="editModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 backdrop-blur-sm">
-        <div class="flex items-center justify-center min-h-screen p-4">
-            <div class="bg-white rounded-3xl shadow-2xl w-full max-w-3xl transform transition-all">
-                <div class="flex justify-between items-center p-6 bg-gradient-to-r from-purple-600 via-pink-500 to-blue-500 rounded-t-3xl">
-                    <h3 class="text-2xl font-bold text-white">Edit Member</h3>
-                    <button onclick="closeEditModal()" class="text-white hover:text-gray-200 transition-colors">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                        </svg>
-                    </button>
-                </div>
-
-                <form id="editForm" method="POST" class="p-6">
-                    @csrf
-                    @method('PUT')
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div>
-                            <label class="block text-sm font-bold text-gray-700 mb-2">Name *</label>
-                            <input type="text" id="edit_name" name="name" required class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all">
-                        </div>
-
-                        <div>
-                            <label class="block text-sm font-bold text-gray-700 mb-2">Email *</label>
-                            <input type="email" id="edit_email" name="email" required class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all">
-                        </div>
-
-                        <div>
-                            <label class="block text-sm font-bold text-gray-700 mb-2">Phone *</label>
-                            <input type="text" id="edit_phone" name="phone" required class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all">
-                        </div>
-
-                        <div>
-                            <label class="block text-sm font-bold text-gray-700 mb-2">Join Date *</label>
-                            <input type="date" id="edit_join_date" name="join_date" required class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all">
-                        </div>
-
-                        <div>
-                            <label class="block text-sm font-bold text-gray-700 mb-2">Status *</label>
-                            <select id="edit_status" name="status" required class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all">
-                                <option value="active">Active</option>
-                                <option value="inactive">Inactive</option>
-                            </select>
-                        </div>
-
-                        <div>
-                            <label class="block text-sm font-bold text-gray-700 mb-2">Membership Plan</label>
-                            <select id="edit_plan_id" name="plan_id" class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all">
-                                <option value="">No Plan</option>
-                                @foreach($plans as $plan)
-                                    <option value="{{ $plan->id }}">{{ $plan->name }} - ${{ number_format($plan->price, 2) }}</option>
-                                @endforeach
-                            </select>
-                        </div>
+        <!-- Edit Modal -->
+        <div id="editModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 backdrop-blur-sm">
+            <div class="flex items-center justify-center min-h-screen p-4">
+                <div class="bg-white rounded-3xl shadow-2xl w-full max-w-3xl transform transition-all">
+                    <div class="flex justify-between items-center border-b px-6 py-4">
+                        <h3 class="text-xl font-bold text-gray-700">Edit Member</h3>
+                        <button onclick="closeEditModal()" class="text-gray-400 hover:text-gray-700">&times;</button>
                     </div>
-
-                    <div class="flex justify-end space-x-4 mt-8">
-                        <button type="button" onclick="closeEditModal()" class="px-6 py-3 bg-gray-200 text-gray-800 rounded-xl hover:bg-gray-300 transition-all font-bold">
-                            Cancel
-                        </button>
-                        <button type="submit" class="px-6 py-3 bg-gradient-to-r from-purple-600 via-pink-500 to-blue-500 text-white rounded-xl hover:from-purple-700 hover:via-pink-600 hover:to-blue-600 transition-all font-bold shadow-lg">
-                            Update Member
-                        </button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
-
-    <!-- Delete Modal -->
-    <div id="deleteModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 backdrop-blur-sm">
-        <div class="flex items-center justify-center min-h-screen p-4">
-            <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md transform transition-all">
-                <div class="p-8 text-center">
-                    <div class="mx-auto flex items-center justify-center h-16 w-16 rounded-2xl bg-gradient-to-br from-red-500 to-rose-500 mb-6 shadow-lg">
-                        <svg class="h-8 w-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
-                        </svg>
-                    </div>
-                    <h3 class="text-2xl font-bold text-gray-900 mb-3">Delete Member</h3>
-                    <p id="deleteWarning" class="text-sm text-gray-600 mb-6 font-medium"></p>
-                    
-                    <form id="deleteForm" method="POST">
+                    <form id="editForm" method="POST" enctype="multipart/form-data">
                         @csrf
-                        @method('DELETE')
-                        <div class="flex justify-center space-x-4">
-                            <button type="button" onclick="closeDeleteModal()" class="px-6 py-3 bg-gray-200 text-gray-800 rounded-xl hover:bg-gray-300 transition-all font-bold">
-                                Cancel
-                            </button>
-                            <button type="submit" class="px-6 py-3 bg-gradient-to-r from-red-600 to-rose-600 text-white rounded-xl hover:from-red-700 hover:to-rose-700 transition-all font-bold shadow-lg">
-                                Delete
-                            </button>
+                        @method('PUT')
+                        <div class="px-6 py-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-bold text-gray-700 mb-2">Name</label>
+                                <input type="text" name="name" id="editName" required class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-bold text-gray-700 mb-2">Email</label>
+                                <input type="email" name="email" id="editEmail" required class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-bold text-gray-700 mb-2">Phone</label>
+                                <input type="text" name="phone" id="editPhone" required class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-bold text-gray-700 mb-2">Join Date</label>
+                                <input type="date" name="join_date" id="editJoinDate" required class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-bold text-gray-700 mb-2">Status</label>
+                                <select name="status" id="editStatus" required class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                                    <option value="active">Active</option>
+                                    <option value="inactive">Inactive</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-bold text-gray-700 mb-2">Membership Plan</label>
+                                <select name="plan_id" id="editPlan" class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                                    <option value="">No Plan</option>
+                                    @foreach($plans as $plan)
+                                        <option value="{{ $plan->id }}">{{ $plan->name }} - ₱{{ number_format($plan->price,2) }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-bold text-gray-700 mb-2">Photo</label>
+                                <input type="file" name="photo" accept="image/*" class="w-full border-2 border-gray-200 rounded-xl px-4 py-2 focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                                <div class="mt-2">
+                                    <img id="currentPhoto" src="" alt="Current Photo" class="w-24 h-24 rounded-full object-cover hidden">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="px-6 py-4 flex justify-end gap-4 border-t">
+                            <button type="button" onclick="closeEditModal()" class="px-6 py-2 rounded-xl border font-bold text-gray-700 hover:bg-gray-100">Cancel</button>
+                            <button type="submit" class="px-6 py-2 rounded-xl bg-gradient-to-r from-purple-600 via-pink-500 to-blue-500 text-white font-bold hover:scale-105 transform transition-all">Update</button>
                         </div>
                     </form>
                 </div>
             </div>
         </div>
+
     </div>
 
-    <style>
-        @keyframes slide-in {
-            from {
-                transform: translateY(-100%);
-                opacity: 0;
-            }
-            to {
-                transform: translateY(0);
-                opacity: 1;
-            }
-        }
-        .animate-slide-in {
-            animation: slide-in 0.3s ease-out;
-        }
-    </style>
-
+    <!-- Scripts -->
     <script>
-        // Auto-hide success message after 3 seconds
-        const successMessage = document.getElementById('successMessage');
-        if (successMessage) {
-            setTimeout(() => {
-                successMessage.style.transition = 'all 0.5s ease-out';
-                successMessage.style.transform = 'translateY(-100%)';
-                successMessage.style.opacity = '0';
-                setTimeout(() => {
-                    successMessage.remove();
-                }, 500);
-            }, 3000);
-        }
+        function openEditModal(id, name, email, phone, join_date, status, plan_id, photo) {
+            const form = document.getElementById('editForm');
+            form.action = `/members/${id}`;
+            document.getElementById('editName').value = name;
+            document.getElementById('editEmail').value = email;
+            document.getElementById('editPhone').value = phone;
+            document.getElementById('editJoinDate').value = join_date;
+            document.getElementById('editStatus').value = status;
+            document.getElementById('editPlan').value = plan_id;
 
-        function openEditModal(id, name, email, phone, joinDate, status, planId) {
-            document.getElementById('editForm').action = `/members/${id}`;
-            document.getElementById('edit_name').value = name;
-            document.getElementById('edit_email').value = email;
-            document.getElementById('edit_phone').value = phone;
-            document.getElementById('edit_join_date').value = joinDate;
-            document.getElementById('edit_status').value = status;
-            document.getElementById('edit_plan_id').value = planId || '';
+            const img = document.getElementById('currentPhoto');
+            if(photo) {
+                img.src = photo;
+                img.classList.remove('hidden');
+            } else {
+                img.classList.add('hidden');
+            }
+
             document.getElementById('editModal').classList.remove('hidden');
         }
 
@@ -361,25 +394,10 @@
             document.getElementById('editModal').classList.add('hidden');
         }
 
-        function confirmDelete(id, name) {
-            document.getElementById('deleteWarning').textContent = `Are you sure you want to delete "${name}"? This action cannot be undone.`;
-            document.getElementById('deleteForm').action = `/members/${id}`;
-            document.getElementById('deleteModal').classList.remove('hidden');
-        }
-
-        function closeDeleteModal() {
-            document.getElementById('deleteModal').classList.add('hidden');
-        }
-
-        window.onclick = function(event) {
-            const editModal = document.getElementById('editModal');
-            const deleteModal = document.getElementById('deleteModal');
-            if (event.target === editModal) {
-                closeEditModal();
-            }
-            if (event.target === deleteModal) {
-                closeDeleteModal();
-            }
-        }
+        // Auto hide success message
+        setTimeout(() => {
+            const msg = document.getElementById('successMessage');
+            if(msg) msg.remove();
+        }, 4000);
     </script>
 </x-layouts.app>
